@@ -1,0 +1,64 @@
+import time, sys
+
+def speak(msg):
+    for char in msg:
+        sys.stdout.write(char)
+        sys.stdout.flush()
+        time.sleep(0.02)
+    print()
+
+def get_input(options):
+    while True:
+        user = input("\n> ").upper()
+        if user in options:
+            return user
+        print("Not an option, ginagawa mo?")
+
+def play():
+    items = []
+    
+    print("   SURVIVE THE END WORLD   ")
+    input("\ntap enter to start...")
+
+    speak("\nCities are trashed. Everything is quiet.")
+    speak("You're standing in the middle of a broken street.")
+
+    print("\n[A] Search house | [B] Keep walking")
+    move = get_input(['A', 'B'])
+
+    if move == "A":
+        speak("Found a rusty knife in the kitchen. Better than nothing.")
+        items.append("knife")
+    else:
+        speak("You stick to the road. It's creepy but faster.")
+
+    speak("\nSomething is shuffling in the shadows...")
+    print("[A] Duck and hide | [B] Check it out")
+    action = get_input(['A', 'B'])
+
+    if action == "A":
+        speak("You hold your breath behind a car. It passes by.")
+    elif "knife" in items:
+        speak("It lunges at you! You manage to drive the knife into it.")
+    else:
+        # RIP
+        speak("You have nothing to fight with... it catches you.")
+        print("\n*** YOU DIED ***")
+        print("Skill Issue pfft...")
+        return
+
+    speak("\nFurther down, you see a campfire with people around it.")
+    print("[A] Say hello | [B] Slip away")
+    end_choice = get_input(['A', 'B'])
+
+    if end_choice == "A":
+        speak("\nEnding: You joined a settlement. You're safe for now.")
+    else:
+        speak("\nEnding: You vanish into the woods. Solo life it is.")
+
+while True:
+    play()
+    print("\nTry again? (A/B)")
+    if get_input(['A', 'B']) == 'B':
+        print("Congrats! You overcome your skill issue...")
+        break
